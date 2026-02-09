@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexia Melusine Playground</title>
+
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --panel: #13131a;
+      --border: #2b1b1f;
+      --text: #f2e9ec;
+      --muted: #a38b92;
+      --accent: #8b0f2a;
+      --accent-glow: #ff2f55;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #12070a, var(--bg));
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header, footer {
+      padding: 1rem 1.5rem;
+      background: linear-gradient(180deg, #12070a, #0b0b0e);
+      border-bottom: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    section {
+      background: linear-gradient(180deg, #141018, #13131a);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs button {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0.65rem;
+      cursor: pointer;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    .tabs button.active {
+      color: var(--text);
+      border-bottom: 2px solid var(--accent);
+      box-shadow: inset 0 -6px 12px -8px var(--accent-glow);
+    }
+
+    textarea {
+      flex: 1;
+      background: transparent;
+      color: var(--text);
+      border: none;
+      resize: none;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+      outline: none;
+      display: none;
+    }
+
+    textarea.active { display: block; }
+
+    iframe {
+      flex: 1;
+      border: none;
+      background: white;
+    }
+
+    .panel-actions {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .panel-actions button {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    .panel-actions button:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <strong>Alexia Melusine · Frontend Playground</strong><br>
+  <span style="color:var(--muted); font-size:0.8rem">laboratório visceral de HTML · CSS · JavaScript</span>
+</header>
+
+<main>
+  <section>
+    <div class="tabs">
+      <button class="active" onclick="showTab('html')">HTML</button>
+      <button onclick="showTab('css')">CSS</button>
+      <button onclick="showTab('js')">JS</button>
+    </div>
+
+    <div class="panel-actions">
+      <button onclick="runCode()">Run ▶</button>
+      <button onclick="copyAll()">Copy</button>
+    </div>
+
+    <textarea id="html" class="active"><h1>Alexia Melusine</h1>
+<p>Código também é corpo.</p></textarea>
+
+    <textarea id="css">body { background:#0b0b0e; color:#f2e9ec; font-family:Arial; }
+h1 { color:#8b0f2a; }</textarea>
+
+    <textarea id="js">console.log('Playground ativo');</textarea>
+  </section>
+
+  <section>
+    <iframe id="preview"></iframe>
+  </section>
+</main>
+
+<footer>
+  Alexia Melusine — código como corpo, estética como lâmina · MIT License
+</footer>
+
+<script>
+  const preview = document.getElementById('preview');
+  const tabs = document.querySelectorAll('.tabs button');
+  const editors = document.querySelectorAll('textarea');
+
+  function showTab(id) {
+    tabs.forEach(b => b.classList.remove('active'));
+    editors.forEach(t => t.classList.remove('active'));
+    document.querySelector(`[onclick="showTab('${id}')"]`).classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+
+  function runCode() {
+    const html = document.getElementById('html').value;
+    const css = document.getElementById('css').value;
+    const js = document.getElementById('js').value;
+
+    preview.srcdoc = `<!DOCTYPE html><html><head><style>${css}</style></head><body>${html}<script>${js}<\/script></body></html>`;
+  }
+
+  function copyAll() {
+    const code = `<!DOCTYPE html>\n<html>\n<head>\n<style>\n${css.value}\n</style>\n</head>\n<body>\n${html.value}\n<script>\n${js.value}\n<\/script>\n</body>\n</html>`;
+    navigator.clipboard.writeText(code);
+    alert('Código completo copiado');
+  }
+
+  runCode();
+</script>
+
+</body>
+</html>
